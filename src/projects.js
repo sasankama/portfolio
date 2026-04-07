@@ -17,5 +17,5 @@ export const projects = [
     description: "A weather forecast app using a public weather API.",
     image: "/images/weather.png",
     color: "border-yellow-500",
-  },
+  }, 
 ];

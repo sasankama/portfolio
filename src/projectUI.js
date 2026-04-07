@@ -8,5 +8,13 @@ export const projectUI = [
     sourceCode: "https://www.figma.com/design/QJlZcYdlh8DNlSM2N5ZDSE/Untitled?node-id=3-48&t=oT56XOh9nYf6d1sm-1",
     technologies: ["Figma", "UI Design", "Prototyping"],
   },
-  // ...more projects
+  {
+    title: "Restaurant App UI/UX",
+    slug: "restaurant-app",
+    description: "Mobile-friendly restaurant ordering and menu UI design.",
+    image: "/images/ecommerce.png",
+    extraImages: [],
+    sourceCode: "#",
+    technologies: ["Figma", "UI Design", "Prototyping"],
+  },
 ];

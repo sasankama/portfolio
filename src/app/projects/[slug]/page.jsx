@@ -1,21 +1,26 @@
 'use client';
 
 import { projects } from "../../../projects";
-import { projectUI } from "../../../projectUI";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { use } from "react";
+import { use, useState } from "react";
 
 export default function ProjectDetailPage(props) {
   const params = use(props.params);
   const router = useRouter();
+  const [cartCount, setCartCount] = useState(0);
+  const [showPaymentForm, setShowPaymentForm] = useState(false);
+  const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const [paymentData, setPaymentData] = useState({
+    cardName: "",
+    cardNumber: "",
+    expiryDate: "",
+    cvv: "",
+  });
 
-  const project = projects.find((p) => p.slug === params.slug);
+    
 
-  if (!project) return notFound();
-
-  // 🛍 Render the special Shopping UI project differently
   if (project.slug === "shopping-store-ui") {
     return (
       <div className="min-h-screen px-6 md:px-12 py-16 bg-[#121212] text-white">
@@ -23,7 +28,7 @@ export default function ProjectDetailPage(props) {
           onClick={() => router.back()}
           className="text-sm text-red-400 hover:text-red-500 underline mb-8"
         >
-          ← Back
+          Back
         </button>
 
         <h1 className="text-5xl font-bold mb-6">{project.title}</h1>
@@ -35,9 +40,10 @@ export default function ProjectDetailPage(props) {
               <a
                 href={project.sourceCode}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="inline-block text-sm bg-red-500 hover:bg-red-600 text-white px-5 py-2 rounded-full"
               >
-                🔗 View on Figma
+                View on Figma
               </a>
             )}
             <div className="mt-8">
@@ -50,6 +56,8 @@ export default function ProjectDetailPage(props) {
                 ))}
               </div>
             </div>
+
+            {actionArea}
           </div>
 
           <div className="rounded-lg overflow-hidden">
@@ -75,14 +83,13 @@ export default function ProjectDetailPage(props) {
     );
   }
 
-  // 🧩 Default Portfolio Project Layout
   return (
     <div className="min-h-screen px-6 md:px-12 py-16 bg-[#121212] text-white">
       <button
         onClick={() => router.back()}
         className="text-sm text-red-400 hover:text-red-500 underline mb-8"
       >
-        ← Back
+        Back
       </button>
 
       <h1 className="text-4xl font-bold mb-4">{project.title}</h1>
@@ -104,7 +111,7 @@ export default function ProjectDetailPage(props) {
           rel="noopener noreferrer"
           className="text-red-400 underline hover:text-red-500 mb-6 inline-block"
         >
-          View Source Code →
+          View Source Code
         </a>
       )}
 
@@ -121,6 +128,8 @@ export default function ProjectDetailPage(props) {
           ))}
         </div>
       </div>
+
+      {actionArea}
     </div>
   );
 }

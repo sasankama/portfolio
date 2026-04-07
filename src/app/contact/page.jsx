@@ -92,7 +92,7 @@ const ContactPage = () => {
               <p><strong>Email:</strong> ssbkmlshn123@gmail.com</p>
               <p><strong>Phone:</strong> +94 782053709</p>
               <p><strong>WhatsApp:</strong> <a href="https://wa.me/94782053709" target="_blank" className="text-green-400 hover:underline">Message me</a></p>
-              <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/your-username" target="_blank" className="text-blue-400 hover:underline">View Profile</a></p>
+              <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/sasanka-malshan-054709281/" target="_blank" className="text-blue-400 hover:underline">View Profile</a></p>
             </div>
           </motion.div>
         </motion.div>
